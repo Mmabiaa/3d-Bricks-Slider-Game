@@ -8,9 +8,19 @@
 const frags = [];
 // Pool inactive fragments by color, using a Map.
 // keys are color objects, and values are arrays of fragments.
+// Buckets are created lazily on first use, so new fruit colours need no setup.
 // // Also pool wireframe instances separately.
-const fragPool = new Map(allColors.map(c => ([c, []])));
-const fragWireframePool = new Map(allColors.map(c => ([c, []])));
+const fragPool = new Map();
+const fragWireframePool = new Map();
+
+const getFragBucket = (pool, color) => {
+	let bucket = pool.get(color);
+	if (!bucket) {
+		bucket = [];
+		pool.set(color, bucket);
+	}
+	return bucket;
+};
 
 const createBurst = (() => {
 	// Precompute some private data to be reused for all bursts.
@@ -26,12 +36,13 @@ const createBurst = (() => {
 
 	function getFragForTarget(target) {
 		const pool = target.wireframe ? fragWireframePool : fragPool;
-		let frag = pool.get(target.color).pop();
+		let frag = getFragBucket(pool, target.color).pop();
 		if (!frag) {
 			frag = new Entity({
 				model: makeCubeModel({ scale: fragRadius }),
 				color: target.color,
-				wireframe: target.wireframe
+				wireframe: target.wireframe,
+				glossy: true
 			});
 			frag.color = target.color;
 			frag.wireframe = target.wireframe;
@@ -109,5 +120,5 @@ const createBurst = (() => {
 const returnFrag = frag => {
 	frag.reset();
 	const pool = frag.wireframe ? fragWireframePool : fragPool;
-	pool.get(frag.color).push(frag);
+	getFragBucket(pool, frag.color).push(frag);
 };

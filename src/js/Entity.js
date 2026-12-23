@@ -5,7 +5,7 @@
 // ============================================================================
 
 class Entity {
-	constructor({ model, color, wireframe = false }) {
+	constructor({ model, color, wireframe = false, glossy = false }) {
 		const vertices = cloneVertices(model.vertices);
 		const shadowVertices = cloneVertices(model.vertices);
 		const colorHex = colorToHex(color);
@@ -15,6 +15,7 @@ class Entity {
 			vertices: p.vIndexes.map(vIndex => vertices[vIndex]),
 			color: color, // custom rgb color object
 			wireframe: wireframe,
+			glossy: glossy, // adds a specular highlight in the draw pass
 			strokeWidth: wireframe ? 2 : 0, // Set to non-zero value to draw stroke
 			strokeColor: colorHex, // must be a CSS color string
 			strokeColorDark: darkColorHex, // must be a CSS color string

@@ -13,10 +13,12 @@
 	<script defer src="src/js/PERF.js"></script>
 	<script defer src="src/js/utils.js"></script>
 	<script defer src="src/js/3dModels.js"></script>
+	<script defer src="src/js/fruits.js"></script>
 	<script defer src="src/js/Entity.js"></script>
 	<script defer src="src/js/getTarget.js"></script>
 	<script defer src="src/js/createBurst.js"></script>
 	<script defer src="src/js/sparks.js"></script>
+	<script defer src="src/js/fx.js"></script>
 	<script defer src="src/js/hud.js"></script>
 	<script defer src="src/js/menus.js"></script>
 	<script defer src="src/js/audioManager.js"></script>
@@ -73,7 +75,7 @@
 
 				<section class="hiw-section">
 					<h2 class="hiw-heading">🎯 Objective</h2>
-					<p class="hiw-text">Swipe bricks off the screen to score points. You start with <strong>3
+					<p class="hiw-text">Slice fruit off the screen to score points. You start with <strong>3
 							lives</strong> (❤️❤️❤️). Avoid mistakes to survive as long as possible and discover
 						beautiful new environments.</p>
 				</section>
@@ -83,23 +85,27 @@
 					<div class="hiw-table-wrap">
 						<table class="hiw-table">
 							<tr>
-								<td>👆 Swipe a brick</td>
-								<td>Score points + splash effect</td>
+								<td>👆 Slice a fruit</td>
+								<td>Score points + juice splash</td>
 							</tr>
 							<tr>
-								<td>🟦 Swipe a wireframe</td>
+								<td>🍉 Slice 3 fruit in a row</td>
+								<td>Combo bonus (+N points)</td>
+							</tr>
+							<tr>
+								<td>🟦 Slice the wireframe orb</td>
 								<td>Activates Slow-Motion mode</td>
 							</tr>
 							<tr>
-								<td>💣 Swipe a bomb</td>
+								<td>💣 Slice a bomb</td>
 								<td>Lose 1 Life ❤️</td>
 							</tr>
 							<tr>
-								<td>❌ Miss a brick (Ranked)</td>
+								<td>❌ Miss a fruit (Ranked)</td>
 								<td>Lose 1 Life ❤️</td>
 							</tr>
 							<tr>
-								<td>➖ Miss a brick (Casual)</td>
+								<td>➖ Miss a fruit (Casual)</td>
 								<td>−25 Points</td>
 							</tr>
 							<tr>
@@ -116,8 +122,8 @@
 
 				<section class="hiw-section">
 					<h2 class="hiw-heading hiw-heading--danger">💣 Hazards: Bombs</h2>
-					<p class="hiw-text">Dark bombs randomly spawn alongside regular bricks. <strong>Do not swipe
-							them!</strong> Swiping a bomb triggers an explosion and costs one life. Bombs that fall
+					<p class="hiw-text">Bombs randomly spawn alongside the fruit. <strong>Do not slice
+							them!</strong> Slicing a bomb triggers an explosion and costs one life. Bombs that fall
 						safely off-screen will not harm you.</p>
 				</section>
 
@@ -130,15 +136,15 @@
 						</div>
 						<div class="hiw-mode">
 							<span class="hiw-mode-title">😎 Casual</span>
-							<p>Missing bricks deducts 25 points. Relax and have fun!</p>
+							<p>Missing fruit deducts 25 points. Relax and have fun!</p>
 						</div>
 					</div>
 				</section>
 
 				<section class="hiw-section">
 					<h2 class="hiw-heading">🌍 Progression & Worlds</h2>
-					<p class="hiw-text">Level progression is target-based. <strong>Smash the required number of
-							cubes</strong>
+					<p class="hiw-text">Level progression is target-based. <strong>Slice the required number of
+							fruit</strong>
 						(10, 15, 20, 25, or 30) to advance to the next level. Every level up unlocks a random, vibrant
 						new environment!</p>
 				</section>

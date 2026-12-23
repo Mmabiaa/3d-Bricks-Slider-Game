@@ -1,17 +1,17 @@
 // getTarget.js
 // ============================================================================
 // Target generation, pooling, and manipulation variables.
-// Depends on: Entity, 3dModels, globalConfig, state
+// Targets are fruit (from the registry) plus bomb/slow-mo hazards, all built
+// on the shared sphere silhouette. Instances are pooled by a string key:
+// a fruit id, or 'bomb' / 'slowmo'.
+// Depends on: Entity, 3dModels, fruits, globalConfig, state
 // ============================================================================
 
 // All active targets
 const targets = [];
 
-// Pool target instances by color, using a Map.
-// keys are color objects, and values are arrays of targets.
-// Also pool wireframe instances separately.
-const targetPool = new Map(allColors.map(c => ([c, []])));
-const targetWireframePool = new Map(allColors.map(c => ([c, []])));
+// Pool target instances by pool key.
+const targetPool = new Map();
 
 const getTarget = (() => {
 
@@ -47,26 +47,42 @@ const getTarget = (() => {
 		['z', 'x']
 	];
 
-	function getTargetOfStyle(color, wireframe) {
-		const pool = wireframe ? targetWireframePool : targetPool;
-		let target = pool.get(color).pop();
-		if (!target) {
-			target = new Entity({
-				model: optimizeModel(makeRecursiveCubeModel({
-					recursionLevel: 1,
-					splitFn: mengerSpongeSplit,
-					scale: targetRadius
-				})),
-				color: color,
-				wireframe: wireframe
-			});
+	function makeFruitEntity(fruit) {
+		const target = new Entity({ model: fruit.model, color: fruit.color, glossy: true });
+		target.color = fruit.color;
+		target.wireframe = false;
+		target.juiceColor = fruit.juice;
+		return target;
+	}
 
-			// Init any properties that will be used.
-			// These will not be automatically reset when recycled.
-			target.color = color;
-			target.wireframe = wireframe;
-			// Some properties don't have their final value yet.
-			// Initialize with any value of the right type.
+	function makeBombEntity() {
+		const target = new Entity({ model: BOMB_MODEL, color: BOMB_COLOR, glossy: false });
+		target.color = BOMB_COLOR;
+		target.wireframe = false;
+		target.juiceColor = BOMB_FIRE_COLOR;
+		return target;
+	}
+
+	function makeSlowmoEntity() {
+		const target = new Entity({ model: SLOWMO_MODEL, color: BLUE, wireframe: true, glossy: false });
+		target.color = BLUE;
+		target.wireframe = true;
+		target.juiceColor = SLOWMO_JUICE_COLOR;
+		return target;
+	}
+
+	// Fetch a pooled target for `poolKey`, building one via `buildEntity` on a miss.
+	function getTargetOfStyle(poolKey, buildEntity) {
+		let pool = targetPool.get(poolKey);
+		if (!pool) {
+			pool = [];
+			targetPool.set(poolKey, pool);
+		}
+		let target = pool.pop();
+		if (!target) {
+			target = buildEntity();
+			target.poolKey = poolKey;
+			// Properties that persist while an instance is pooled.
 			target.hit = false;
 			target.maxHealth = 0;
 			target.health = 0;
@@ -85,31 +101,38 @@ const getTarget = (() => {
 
 		// Target Parameters
 		// --------------------------------
-		let color = pickOne([BLUE, GREEN, ORANGE]);
-		let wireframe = false;
 		let health = 1;
-		let maxHealth = 3;
+		const maxHealth = 3;
 		let isBomb = false;
+		let poolKey;
+		let buildEntity;
+
 		const spinner = state.game.cubeCount >= spinnerThreshold && isInGame() && spinnerSpawner.shouldSpawn();
 
 		// Target Parameter Overrides
 		// --------------------------------
 		if (state.game.cubeCount >= bombThreshold && bombSpawner.shouldSpawn()) {
-			color = BOMB_COLOR;
 			isBomb = true;
+			poolKey = 'bomb';
+			buildEntity = makeBombEntity;
 		}
 		else if (state.game.cubeCount >= slowmoThreshold && slowmoSpawner.shouldSpawn()) {
-			color = BLUE;
-			wireframe = true;
+			poolKey = 'slowmo';
+			buildEntity = makeSlowmoEntity;
 		}
-		else if (state.game.cubeCount >= strongThreshold && strongSpawner.shouldSpawn()) {
-			color = PINK;
-			health = 3;
+		else {
+			const fruit = pickOne(FRUITS);
+			poolKey = fruit.id;
+			buildEntity = () => makeFruitEntity(fruit);
+			// Tough fruit take multiple hits; the juice-coloured rim telegraphs it.
+			if (state.game.cubeCount >= strongThreshold && strongSpawner.shouldSpawn()) {
+				health = 3;
+			}
 		}
 
 		// Target Creation
 		// --------------------------------
-		const target = getTargetOfStyle(color, wireframe);
+		const target = getTargetOfStyle(poolKey, buildEntity);
 		target.isBomb = isBomb;
 		target.hit = false;
 		target.maxHealth = maxHealth;
@@ -152,8 +175,7 @@ const getTarget = (() => {
 const updateTargetHealth = (target, healthDelta) => {
 	target.health += healthDelta;
 	// Only update stroke on non-wireframe targets.
-	// Showing "glue" is a temporary attempt to display health. For now, there's
-	// no reason to have wireframe targets with high health, so we're fine.
+	// The juice-coloured "glue" rim doubles as a damage/health indicator.
 	if (!target.wireframe) {
 		const strokeWidth = target.health - 1;
 		const strokeColor = makeTargetGlueColor(target);
@@ -167,8 +189,12 @@ const updateTargetHealth = (target, healthDelta) => {
 
 const returnTarget = target => {
 	target.reset();
-	const pool = target.wireframe ? targetWireframePool : targetPool;
-	pool.get(target.color).push(target);
+	let pool = targetPool.get(target.poolKey);
+	if (!pool) {
+		pool = [];
+		targetPool.set(target.poolKey, pool);
+	}
+	pool.push(target);
 };
 
 

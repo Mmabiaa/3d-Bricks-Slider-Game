@@ -287,7 +287,8 @@ function tick(width, height, simTime, simSpeed, lag) {
 				target.projected.x + random(-15, 15),
 				target.projected.y + random(-15, 15),
 				random(-4, 4),
-				random(-4, 4)
+				random(-4, 4),
+				BOMB_FIRE_COLOR
 			);
 		}
 
@@ -329,7 +330,7 @@ function tick(width, height, simTime, simSpeed, lag) {
 					if (target.isBomb) {
 						playExplosionSound();
 						createBurst(target, forceMultiplier * 3);
-						sparkBurst(hitX, hitY, 40, 20); // Big explosion
+						sparkBurst(hitX, hitY, 40, 20, BOMB_FIRE_COLOR); // Big explosion
 						targets.splice(i, 1);
 						returnTarget(target);
 						loseLife(); // lose 1 life; endGame() only fires when lives reach 0
@@ -346,12 +347,15 @@ function tick(width, height, simTime, simSpeed, lag) {
 					if (pointerSpeedScaled > minPointerSpeed) {
 						target.health--;
 						incrementScore(10);
+						spawnFloatingText('+10', hitX, hitY, { size: 28 });
 
 						if (target.health <= 0) {
 							if (typeof playSound !== 'undefined') playSound('splash');
 							incrementCubeCount(1);
 							createBurst(target, forceMultiplier);
-							sparkBurst(hitX, hitY, 8, sparkSpeed);
+							sparkBurst(hitX, hitY, 10, sparkSpeed, target.juiceColor);
+							spawnJuiceSplat(hitX, hitY, target.juiceColor);
+							registerCombo(hitX, hitY);
 							if (target.wireframe) {
 								slowmoRemaining = slowmoDuration;
 								spawnTime = 0;
@@ -360,13 +364,14 @@ function tick(width, height, simTime, simSpeed, lag) {
 							targets.splice(i, 1);
 							returnTarget(target);
 						} else {
-							sparkBurst(hitX, hitY, 8, sparkSpeed);
-							glueShedSparks(target);
+							sparkBurst(hitX, hitY, 8, sparkSpeed, target.juiceColor);
+							glueShedSparks(target, target.juiceColor);
 							updateTargetHealth(target, 0);
 						}
 					} else {
 						incrementScore(5);
-						sparkBurst(hitX, hitY, 3, sparkSpeed);
+						spawnFloatingText('+5', hitX, hitY, { size: 24 });
+						sparkBurst(hitX, hitY, 3, sparkSpeed, target.juiceColor);
 					}
 				}
 				// Break the current loop and continue the outer loop.
@@ -443,6 +448,11 @@ function tick(width, height, simTime, simSpeed, lag) {
 		spark.yD *= simAirDragSpark;
 		spark.yD += gravity * simSpeed;
 	}
+
+	// 2D juice effects (score popups, splats, combos)
+	updateFloatingTexts(simTime);
+	updateJuiceSplats(simTime);
+	updateCombo(simTime);
 
 	PERF_END('entities');
 
@@ -521,6 +531,23 @@ function draw(ctx, width, height, viewScale) {
 	const halfW = width / 2;
 	const halfH = height / 2;
 
+	// Background: layered gradient + vignette over the level colour for depth.
+	const bgGrad = ctx.createLinearGradient(0, -halfH, 0, halfH);
+	bgGrad.addColorStop(0, 'rgba(255,255,255,0.10)');
+	bgGrad.addColorStop(0.55, 'rgba(255,255,255,0)');
+	bgGrad.addColorStop(1, 'rgba(0,0,0,0.30)');
+	ctx.fillStyle = bgGrad;
+	ctx.fillRect(-halfW, -halfH, width, height);
+
+	const vignette = ctx.createRadialGradient(0, 0, Math.min(width, height) * 0.15, 0, 0, Math.max(width, height) * 0.75);
+	vignette.addColorStop(0, 'rgba(0,0,0,0)');
+	vignette.addColorStop(1, 'rgba(0,0,0,0.38)');
+	ctx.fillStyle = vignette;
+	ctx.fillRect(-halfW, -halfH, width, height);
+
+	// Juice splats sit behind the fruit, as if splattered onto the backdrop.
+	drawJuiceSplats(ctx);
+
 
 	// 3D Polys
 
@@ -575,9 +602,14 @@ function draw(ctx, width, height, viewScale) {
 
 		if (!p.wireframe) {
 			const normalLight = p.normalWorld.y * 0.5 + p.normalWorld.z * -0.5;
-			const lightness = normalLight > 0
+			let lightness = normalLight > 0
 				? 0.1
 				: ((normalLight ** 32 - normalLight) / 2) * 0.9 + 0.1;
+			if (p.glossy) {
+				// Cheap specular highlight gives fruit a juicy, glossy surface.
+				const spec = Math.max(0, p.normalWorld.x * -0.35 + p.normalWorld.y * -0.25 + p.normalWorld.z * 0.9);
+				lightness = clamp(lightness + Math.pow(spec, 9) * 0.75, 0, 1);
+			}
 			ctx.fillStyle = shadeColor(p.color, lightness);
 		}
 
@@ -609,23 +641,35 @@ function draw(ctx, width, height, viewScale) {
 
 	PERF_START('draw2D');
 
-	// 2D Sparks
-	ctx.strokeStyle = sparkColor;
-	ctx.lineWidth = sparkThickness;
-	ctx.beginPath();
+	// 2D juice particles, grouped by colour so each colour is a single path.
+	ctx.lineCap = 'round';
+	const sparkGroups = new Map();
 	sparks.forEach(spark => {
-		ctx.moveTo(spark.x, spark.y);
-		const scale = (spark.life / spark.maxLife) ** 0.5 * 1.5;
-		ctx.lineTo(spark.x - spark.xD * scale, spark.y - spark.yD * scale);
-
+		let group = sparkGroups.get(spark.color);
+		if (!group) {
+			group = [];
+			sparkGroups.set(spark.color, group);
+		}
+		group.push(spark);
 	});
-	ctx.stroke();
+	sparkGroups.forEach((group, color) => {
+		ctx.strokeStyle = color;
+		ctx.lineWidth = sparkThickness;
+		ctx.beginPath();
+		group.forEach(spark => {
+			ctx.moveTo(spark.x, spark.y);
+			const scale = (spark.life / spark.maxLife) ** 0.5 * 1.5;
+			ctx.lineTo(spark.x - spark.xD * scale, spark.y - spark.yD * scale);
+		});
+		ctx.stroke();
+	});
 
 
-	// Touch Strokes
+	// Blade slash trail
 	// ---------------
-
-	ctx.strokeStyle = touchTrailColor;
+	// Soft outer glow plus a bright, tapered core that narrows toward the tail.
+	ctx.lineCap = 'round';
+	ctx.lineJoin = 'round';
 	const touchPointCount = touchPoints.length;
 	for (let i = 1; i < touchPointCount; i++) {
 		const current = touchPoints[i];
@@ -633,13 +677,26 @@ function draw(ctx, width, height, viewScale) {
 		if (current.touchBreak || prev.touchBreak) {
 			continue;
 		}
-		const scale = current.life / touchPointLife;
-		ctx.lineWidth = scale * touchTrailThickness;
+		const taper = (i / touchPointCount) ** 2;
+		const width = (0.35 + taper) * touchTrailThickness * (current.life / touchPointLife);
+
+		ctx.strokeStyle = touchTrailColor;
+		ctx.lineWidth = width * 2;
+		ctx.beginPath();
+		ctx.moveTo(prev.x, prev.y);
+		ctx.lineTo(current.x, current.y);
+		ctx.stroke();
+
+		ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+		ctx.lineWidth = width;
 		ctx.beginPath();
 		ctx.moveTo(prev.x, prev.y);
 		ctx.lineTo(current.x, current.y);
 		ctx.stroke();
 	}
+
+	// Floating score / combo popups on top of everything.
+	drawFloatingTexts(ctx);
 
 	PERF_END('draw2D');
 

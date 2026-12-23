@@ -7,13 +7,14 @@
 const sparks = [];
 const sparkPool = [];
 
-function addSpark(x, y, xD, yD) {
+function addSpark(x, y, xD, yD, color = sparkColor) {
 	const spark = sparkPool.pop() || {};
 
 	spark.x = x + xD * 0.5;
 	spark.y = y + yD * 0.5;
 	spark.xD = xD;
 	spark.yD = yD;
+	spark.color = color;
 	spark.life = random(200, 300);
 	spark.maxLife = spark.life;
 
@@ -23,7 +24,7 @@ function addSpark(x, y, xD, yD) {
 }
 
 // Spherical spark burst
-function sparkBurst(x, y, count, maxSpeed) {
+function sparkBurst(x, y, count, maxSpeed, color) {
 	const angleInc = TAU / count;
 	for (let i = 0; i < count; i++) {
 		const angle = i * angleInc + angleInc * Math.random();
@@ -32,7 +33,8 @@ function sparkBurst(x, y, count, maxSpeed) {
 			x,
 			y,
 			Math.sin(angle) * speed,
-			Math.cos(angle) * speed
+			Math.cos(angle) * speed,
+			color
 		);
 	}
 }
@@ -40,7 +42,7 @@ function sparkBurst(x, y, count, maxSpeed) {
 // Make a target "leak" sparks from all vertices.
 // This is used to create the effect of target glue "shedding".
 let glueShedVertices;
-function glueShedSparks(target) {
+function glueShedSparks(target, color = sparkColor) {
 	if (!glueShedVertices) {
 		glueShedVertices = cloneVertices(target.vertices);
 	} else {
@@ -54,7 +56,8 @@ function glueShedSparks(target) {
 				v.x,
 				v.y,
 				random(-12, 12),
-				random(-12, 12)
+				random(-12, 12),
+				color
 			);
 		}
 	});

@@ -45,7 +45,7 @@ function renderScoreHud() {
 	const cycleIndex = state.game.lastMilestone % 5;
 	const cubesRequired = 10 + cycleIndex * 5;
 	const cubesLeft = Math.max(0, cubesRequired - state.game.cubesSmashedThisLevel);
-	cubeCountNode.innerText = `CUBES LEFT: ${cubesLeft}`;
+	cubeCountNode.innerText = `FRUIT LEFT: ${cubesLeft}`;
 	renderLevelHud();
 	renderLivesHud();
 }

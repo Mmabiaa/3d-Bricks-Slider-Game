@@ -25,7 +25,7 @@
 
 ## 🕹️ About the Game
 
-**3D Bricks Slider Game** is a fast-paced, reflex-driven browser game where players swipe bricks off the screen to score points while avoiding deadly bombs. As you progress, the game environment dynamically evolves with vivid new background colours as you clear levels, creating an ever-changing and immersive visual journey.
+**3D Bricks Slider Game** is a fast-paced, reflex-driven browser game where players slice glossy 3D fruit off the screen to score points while avoiding deadly bombs. Juicy splashes, floating score popups and combo bonuses reward every clean cut, and the game environment dynamically evolves with vivid new background colours as you clear levels, creating an ever-changing and immersive visual journey.
 
 Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, no dependencies, just pure performance.
 
@@ -33,14 +33,20 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 
 ## 🌟 Features
 
-### 🧱 Core Gameplay
-- **3D Rendered Bricks:** Real-time 3D projection and rendering with perspective, shadows, and smooth physics.
-- **Swipe Mechanics:** Swipe bricks using a mouse or touchscreen. Speed and direction affect scoring and physics reactions.
-- **Ranked & Casual Modes:** Play competitively in Ranked Mode (missed bricks end the game) or relax in Casual Mode (missed bricks deduct points instead).
-- **Slow-Motion Power-Up:** Smashing special wireframe bricks triggers a slow-motion effect with bonus spawns.
+### 🍉 Core Gameplay
+- **3D Rendered Fruit:** Real-time 3D projection and rendering with perspective, shadows, specular gloss and smooth physics. Fruit are generated procedurally from a data-driven registry (Watermelon, Orange, Apple, Lemon, Kiwi, Lime, Plum, Peach).
+- **Slice Mechanics:** Slice fruit using a mouse or touchscreen. Speed and direction affect scoring and physics reactions.
+- **Ranked & Casual Modes:** Play competitively in Ranked Mode (missed fruit cost a life) or relax in Casual Mode (missed fruit deduct points instead).
+- **Slow-Motion Power-Up:** Slicing the special wireframe orb triggers a slow-motion effect with bonus spawns.
+
+### ✨ Juicy Visual Effects
+- **Juice Splashes:** Every fruit bursts into particles tinted with its own juice colour, plus a translucent splat stamped onto the backdrop.
+- **Floating Score Popups:** `+10` / `+5` / combo text rises and fades at the slice point for immediate feedback.
+- **Combo Counter & Bonus:** Slice 3 or more fruit in quick succession to chain a combo and earn bonus points.
+- **Richer Backdrop & Blade Trail:** A layered gradient and vignette add depth, and the swipe trail renders as a bright, tapered ninja-blade slash.
 
 ### 💣 Bomb Hazard
-- Bombs randomly spawn among regular bricks. **Do not swipe them!** Swiping a bomb immediately ends the game with a dramatic explosion effect and sound.
+- Bombs randomly spawn among the fruit. **Do not slice them!** Slicing a bomb costs one life and triggers a dramatic explosion effect and sound.
 - Bombs that fall off-screen are safely ignored — the game continues.
 
 ### 🔊 Sound Effects System
@@ -102,12 +108,14 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 │   │   ├── state.js            # Global game state, enums, and localStorage high score
 │   │   ├── PERF.js             # Performance measurement utilities
 │   │   ├── utils.js            # Math, DOM, color, timing, 3D projection helpers
-│   │   ├── 3dModels.js         # 3D brick and fragment model definitions
+│   │   ├── 3dModels.js         # Procedural 3D model definitions (cube, sphere/fruit, fragment split)
+│   │   ├── fruits.js           # Data-driven fruit registry: targets, hazards, colours & models
 │   │   ├── Entity.js           # Entity class for 3D game objects
-│   │   ├── getTarget.js        # Target spawning and object pool logic
-│   │   ├── createBurst.js      # Burst/fragment explosion effect on brick smash
-│   │   ├── sparks.js           # 2D spark particle system
-│   │   ├── hud.js              # HUD rendering: score, cubes left, slow-mo bar, milestone notifications
+│   │   ├── getTarget.js        # Fruit/hazard spawning and object pool logic
+│   │   ├── createBurst.js      # Burst/fragment explosion effect on fruit slice
+│   │   ├── sparks.js           # 2D coloured spark/juice particle system
+│   │   ├── fx.js               # 2D juice effects: score popups, splats, combo tracking
+│   │   ├── hud.js              # HUD rendering: score, fruit left, slow-mo bar, milestone notifications
 │   │   ├── menus.js            # Menu rendering and button click handlers
 │   │   ├── audioManager.js     # Web Audio API sound manager: preloading, playback, mute toggle
 │   │   └── actions.js          # Core game loop, physics tick, milestone & background logic
@@ -118,7 +126,7 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 │           ├── game-start.mp3          # Sound played when starting a game
 │           ├── game-over.mp3           # Sound played on game over
 │           ├── dynamic-background.mp3  # Sound played on background milestone change
-│           └── splash.mp3              # Sound played when a brick is smashed
+│           └── splash.mp3              # Sound played when a fruit is sliced
 │
 ├── feature/                    # Feature specification documents
 │   ├── BOMB.md
@@ -183,11 +191,12 @@ Then visit `http://localhost:8000` in your browser. 🌐
 |---|---|
 | Click / Tap **PLAY GAME** | Start a Ranked game |
 | Click / Tap **CASUAL MODE** | Start a Casual game |
-| **Swipe** a regular brick fast | Score points + splash effect |
-| **Swipe** a bomb | 💥 Instant Game Over |
-| Miss a brick (Ranked) | ❌ Game Over |
-| Miss a brick (Casual) | -25 points |
-| Smash a **wireframe** brick | ⚡ Slow-Motion activated |
+| **Slice** a fruit fast | Score points + juice splash |
+| **Slice** 3 fruit in quick succession | 🍉 Combo bonus (+N points) |
+| **Slice** a bomb | 💥 Lose 1 Life |
+| Miss a fruit (Ranked) | ❌ Lose 1 Life |
+| Miss a fruit (Casual) | -25 points |
+| Slice the **wireframe orb** | ⚡ Slow-Motion activated |
 | Complete a **level** | 🌍 Background changes + sound cue |
 | Press **P** | Pause / Resume |
 | Click 🔊 / 🔇 | Toggle sound effects |

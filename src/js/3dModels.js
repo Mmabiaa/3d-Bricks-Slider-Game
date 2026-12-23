@@ -39,6 +39,67 @@ function makeCubeModel({ scale = 1 }) {
 	};
 }
 
+// A UV sphere/ellipsoid, used as the base silhouette for round fruit targets.
+// The two poles are single shared vertices (no degenerate polys), interior
+// bands are quads and the caps are triangles. Vertex winding is counter-clockwise
+// as seen from outside so face normals point outward, matching the renderer's
+// back-face culling. `squash` scales the Y axis to flatten fruits (e.g. melons).
+function makeSphereModel({ radius = 1, segments = 10, rings = 6, squash = 1 } = {}) {
+	const vertices = [];
+	const polys = [];
+
+	// Top pole (shared vertex).
+	vertices.push({ x: 0, y: radius * squash, z: 0 });
+	const topIndex = 0;
+
+	// Interior rings (excludes both poles).
+	for (let i = 1; i < rings; i++) {
+		const theta = (i / rings) * PI;
+		const sinT = Math.sin(theta);
+		const cosT = Math.cos(theta);
+		for (let j = 0; j < segments; j++) {
+			const phi = (j / segments) * TAU;
+			vertices.push({
+				x: Math.cos(phi) * sinT * radius,
+				y: cosT * radius * squash,
+				z: Math.sin(phi) * sinT * radius
+			});
+		}
+	}
+
+	// Bottom pole (shared vertex).
+	vertices.push({ x: 0, y: -radius * squash, z: 0 });
+	const bottomIndex = vertices.length - 1;
+
+	// First vertex index of a given interior ring (ring 1 sits under the top pole).
+	const ringStart = ring => 1 + (ring - 1) * segments;
+
+	// Top cap.
+	for (let j = 0; j < segments; j++) {
+		const j2 = (j + 1) % segments;
+		polys.push({ vIndexes: [topIndex, ringStart(1) + j2, ringStart(1) + j] });
+	}
+
+	// Interior bands.
+	for (let i = 1; i < rings - 1; i++) {
+		const upper = ringStart(i);
+		const lower = ringStart(i + 1);
+		for (let j = 0; j < segments; j++) {
+			const j2 = (j + 1) % segments;
+			polys.push({ vIndexes: [upper + j, upper + j2, lower + j2, lower + j] });
+		}
+	}
+
+	// Bottom cap.
+	const last = ringStart(rings - 1);
+	for (let j = 0; j < segments; j++) {
+		const j2 = (j + 1) % segments;
+		polys.push({ vIndexes: [bottomIndex, last + j, last + j2] });
+	}
+
+	return { vertices, polys };
+}
+
 // Not very optimized - lots of duplicate vertices are generated.
 function makeRecursiveCubeModel({ recursionLevel, splitFn, color, scale = 1 }) {
 	const getScaleAtLevel = level => 1 / (3 ** level);

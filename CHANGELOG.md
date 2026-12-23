@@ -5,6 +5,18 @@ All notable changes to the 3D Bricks Slider Game project will be documented in t
 ## [Unreleased]
 
 ### Added
+- **Fruit Ninja-Inspired Visual Re-Skin** (juicy, lively aesthetic pass):
+  - **Procedural fruit meshes** — added `makeSphereModel()` in `3dModels.js`, a UV sphere/ellipsoid generator (shared poles, quad interior bands, triangle caps, outward CCW winding). It produces the round silhouette all targets now use, replacing the recursive Menger-sponge brick geometry.
+  - **Data-driven fruit registry** — new `src/js/fruits.js` is the single source of truth for the slicable set (Watermelon, Orange, Apple, Lemon, Kiwi, Lime, Plum, Peach). Each entry declares its silhouette (`radius`, `squash`) and palette (body colour for the mesh, `juice` colour for particles/splats). Adding or tweaking a fruit requires editing only this file. The bomb and slow-mo hazards reuse the same sphere model.
+  - **New `src/js/fx.js` module** — houses the three 2D "juice" effects: floating score popups, juice splats, and combo tracking, all drawn in scene coordinates during the draw phase.
+  - **Glossy specular shading** — `Entity` now accepts a `glossy` flag; the renderer adds a cheap specular highlight (`Math.pow(spec, 9)`) so fruit read as wet, shiny produce instead of flat solids.
+  - **Coloured juice particles** — the spark system is now colour-aware (`addSpark(..., color)`, `sparkBurst(..., color)`), so each fruit bursts into its own juice colour; the damage "glue" rim also uses the fruit's juice colour (`makeTargetGlueColor`).
+  - **Floating score popups** — `+10` / `+5` / combo text rises and fades at the slice point for immediate feedback.
+  - **Combo system** — slicing 3 or more fruit within a 700 ms window chains into a combo and awards a bonus (`3x COMBO +3`).
+  - **Juice splats** — a translucent juice splat is stamped onto the backdrop on each successful slice.
+  - **Richer background** — a layered vertical gradient plus a radial vignette is composited over the level colour for depth.
+  - **Tapered blade trail** — the swipe trail now renders a soft coloured glow behind a bright, tapered white core that narrows toward the tail, evoking a ninja blade.
+
 - **Cube-Based Level Progression System** (from `feature/CUBE-BASED-LEVEL.MD`):
   - Replaced the score-based progression system with a target-based progression system.
   - Level progression follows a repeating mathematical sequence of 10, 15, 20, 25, and 30 cubes smashed.
@@ -20,6 +32,11 @@ All notable changes to the 3D Bricks Slider Game project will be documented in t
   - Casual mode is unaffected — missed bricks still deduct 25 points as before.
 
 ### Changed
+- **Targets are now 3D fruit** — regular targets spawn as glossy fruit meshes (varied size, colour and squash) instead of flat‑colour cubes/bricks. Tough targets remain fruit and are now telegraphed by a juice‑coloured rim rather than a distinct colour.
+- **Object pools re-keyed for scalability** — target and fragment pools are now string‑keyed (`targetPool`/`fragPool` are `Map`s with lazily created buckets) so new fruit colours/models need no manual pool wiring.
+- **Per‑particle colour** — spark particles carry their own colour, and the 2D draw pass batches them into one path per colour to keep the effect cheap.
+- **HUD wording** — the progress indicator label changed from "CUBES LEFT" to "FRUIT LEFT" to match the new targets.
+- **How It Works copy** — the in‑game guide now refers to slicing fruit, introduces the combo bonus, and updates the hazard/progression wording accordingly.
 - **Ranked Mode Missed Brick**: Missing a brick in Ranked mode no longer causes an instant Game Over — it now costs one life via the 3-lives system.
 - **Bomb Mechanic**: Bomb swipes no longer cause instant Game Over. Swiping a bomb now deducts one life from the player's ❤️ counter. Game Over only triggers when all lives are lost.
 
