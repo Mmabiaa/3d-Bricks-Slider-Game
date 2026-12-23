@@ -1,4 +1,4 @@
-# 📜 Code of Conduct for 3D Bricks Slider Game
+# 📜 Code of Conduct for Moo Breaker
 
 ## Our Pledge 🤝
 

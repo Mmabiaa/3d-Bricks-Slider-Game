@@ -4,9 +4,14 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#2c3f51">
-	<link rel="shortcut icon" href="https://i.pinimg.com/1200x/17/49/0d/17490d730812a5fb6436973a3e4907d9.jpg"
-		type="image/x-icon">
+	<meta name="theme-color" content="#b0081e">
+	<meta name="description" content="Slice fruit, avoid bombs, and break records in Moo Breaker.">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Moo Breaker">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<link rel="icon" type="image/png" sizes="192x192" href="./src/assets/img/icons/icon-192.png">
+	<link rel="apple-touch-icon" href="./src/assets/img/icons/icon-192.png">
+	<link rel="manifest" href="./manifest.json">
 	<link rel="stylesheet" href="src/css/style.css">
 	<script defer src="src/js/globalConfig.js"></script>
 	<script defer src="src/js/state.js"></script>
@@ -23,7 +28,7 @@
 	<script defer src="src/js/menus.js"></script>
 	<script defer src="src/js/audioManager.js"></script>
 	<script defer src="src/js/actions.js"></script>
-	<title>Brick Slider By Mmabiaa</title>
+	<title>Moo Breaker</title>
 </head>
 
 <body>
@@ -50,19 +55,26 @@
 
 	<div class="menus">
 		<div class="menu menu--main">
-			<h1>BRICK-SLIDER</h1>
+			<img class="menu-logo" src="src/assets/img/logo.png" alt="Moo Breaker bull mascot" width="736"
+				height="736">
+			<h1>MOO BREAKER</h1>
 			<button type="button" class="play-normal-btn">PLAY GAME</button>
 			<button type="button" class="play-casual-btn">CASUAL MODE</button>
 			<button type="button" class="how-it-works-btn">HOW IT WORKS</button>
 			<div class="credits">Game by <a href="https://mmabiaa.vercel.app">Mmabiaa</a></div>
 		</div>
 		<div class="menu menu--pause">
-			<h1>Paused</h1>
+			<img class="menu-logo menu-logo--compact" src="src/assets/img/icons/icon-192.png" alt="" width="192"
+				height="192" aria-hidden="true">
+			<h1>PAUSED</h1>
+			<p class="menu-tagline">Take a moo-ment to rest.</p>
 			<button type="button" class="resume-btn">RESUME GAME</button>
 			<button type="button" class="menu-btn--pause">MAIN MENU</button>
 		</div>
 		<div class="menu menu--score">
-			<h1>Game Over</h1>
+			<img class="menu-logo menu-logo--compact" src="src/assets/img/icons/icon-192.png" alt="" width="192"
+				height="192" aria-hidden="true">
+			<h1>MOO! GAME OVER</h1>
 			<h2>Your Score:</h2>
 			<div class="final-score-lbl"></div>
 			<div class="high-score-lbl"></div>
@@ -70,7 +82,9 @@
 			<button type="button" class="menu-btn--score">MAIN MENU</button>
 		</div>
 		<div class="menu menu--how-it-works">
-			<h1 class="hiw-title">How It Works</h1>
+			<img class="menu-logo menu-logo--compact" src="src/assets/img/icons/icon-192.png" alt="" width="192"
+				height="192" aria-hidden="true">
+			<h1 class="hiw-title">HOW TO PLAY</h1>
 			<div class="hiw-content">
 
 				<section class="hiw-section">
@@ -145,8 +159,8 @@
 					<h2 class="hiw-heading">🌍 Progression & Worlds</h2>
 					<p class="hiw-text">Level progression is target-based. <strong>Slice the required number of
 							fruit</strong>
-						(10, 15, 20, 25, or 30) to advance to the next level. Every level up unlocks a random, vibrant
-						new environment!</p>
+						(10, 15, 20, 25, or 30) to advance to the next level. Every level brings a new illustrated
+						world to explore.</p>
 				</section>
 
 			</div>
@@ -154,6 +168,14 @@
 			<button type="button" class="menu-btn--how-it-works">MAIN MENU</button>
 		</div>
 	</div>
+	<script>
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', () => {
+				navigator.serviceWorker.register('./service-worker.js')
+					.catch(error => console.error('Moo Breaker service worker registration failed:', error));
+			});
+		}
+	</script>
 </body>
 
 </html>

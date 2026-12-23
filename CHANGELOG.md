@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the 3D Bricks Slider Game project will be documented in this file.
+All notable changes to the Moo Breaker game will be documented in this file.
 
 ## [Unreleased]
 
@@ -14,8 +14,12 @@ All notable changes to the 3D Bricks Slider Game project will be documented in t
   - **Floating score popups** — `+10` / `+5` / combo text rises and fades at the slice point for immediate feedback.
   - **Combo system** — slicing 3 or more fruit within a 700 ms window chains into a combo and awards a bonus (`3x COMBO +3`).
   - **Juice splats** — a translucent juice splat is stamped onto the backdrop on each successful slice.
-  - **Richer background** — a layered vertical gradient plus a radial vignette is composited over the level colour for depth.
+  - **Richer background** — a layered vertical gradient plus a radial vignette is composited over the environment artwork for depth.
   - **Tapered blade trail** — the swipe trail now renders a soft coloured glow behind a bright, tapered white core that narrows toward the tail, evoking a ninja blade.
+  - **Illustrated worlds** — replaced flat level colours with a smoothly transitioning cycle of orchard, beach, dojo, and tropical-island backgrounds.
+  - **Mobile background optimization** — added a compressed 900×1800 island image for narrow screens, reducing its download from about 5.9 MB to about 520 KB while preserving the original PNG and a full-resolution desktop JPEG.
+  - **Installable PWA** — added app metadata and icons, service-worker registration, and offline caching for the game shell and assets.
+  - **Moo Breaker branding** — updated the app title and main menu to feature the supplied bull logo and matching red accent.
 
 - **Cube-Based Level Progression System** (from `feature/CUBE-BASED-LEVEL.MD`):
   - Replaced the score-based progression system with a target-based progression system.

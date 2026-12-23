@@ -1,6 +1,6 @@
-# 🤝 Contributing to 3D Bricks Slider Game
+# 🤝 Contributing to Moo Breaker
 
-Thank you for your interest in contributing to the **3D Bricks Slider Game**! We appreciate your help in making this project better. 💪
+Thank you for your interest in contributing to **Moo Breaker**! We appreciate your help in making this project better. 💪
 
 ## 📚 How to Contribute
 

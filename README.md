@@ -1,6 +1,6 @@
-# 🎮 3D Bricks Slider Game
+# 🐂 Moo Breaker
 
-> **Version 2.0.0** — A fast-paced, reflex-driven 3D brick-swiping game built with vanilla HTML, CSS, and JavaScript.
+> **Version 2.0.0** — A fast-paced, reflex-driven fruit-slicing game built with vanilla HTML, CSS, and JavaScript.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Play%20Now!-brightgreen)](https://bricks-game-mmabiaa.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -25,7 +25,7 @@
 
 ## 🕹️ About the Game
 
-**3D Bricks Slider Game** is a fast-paced, reflex-driven browser game where players slice glossy 3D fruit off the screen to score points while avoiding deadly bombs. Juicy splashes, floating score popups and combo bonuses reward every clean cut, and the game environment dynamically evolves with vivid new background colours as you clear levels, creating an ever-changing and immersive visual journey.
+**Moo Breaker** is a fast-paced, reflex-driven browser game where players slice glossy 3D fruit off the screen to score points while avoiding deadly bombs. Juicy splashes, floating score popups and combo bonuses reward every clean cut, while illustrated worlds change as you clear levels.
 
 Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, no dependencies, just pure performance.
 
@@ -58,9 +58,14 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 - **Sound Toggle Button (🔊/🔇):** Mounted in the HUD. Preference is saved to `localStorage` and persisted across sessions.
 
 ### 🌄 Illustrated Dynamic Backgrounds
-- The game uses three bundled environment illustrations: a **fruit orchard**, a **beach**, and a **dojo**.
+- The game cycles through four bundled environment illustrations: a **fruit orchard**, a **beach**, a **dojo**, and a **tropical island**.
 - The background smoothly fades to the next scene whenever you complete a level, cycling through the images as you progress.
 - Every new game starts in the orchard. A subtle dark overlay and vignette keep fruit and interface text visible against the artwork.
+- Mobile screens load a smaller, compressed version of the tropical-island background; the original PNG is preserved.
+
+### 📱 Installable PWA
+- Install Moo Breaker from a supported browser on HTTPS or localhost.
+- The app shell and game assets are cached so the game can launch offline after installation.
 
 ### 📖 How It Works Guide
 - An in-game instruction menu accessible from the Main Menu explains the game objective, controls, bomb warnings, and background progression system.
@@ -79,6 +84,8 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 3d-Bricks-Slider-Game/
 │
 ├── index.html                  # Main entry point — game HTML structure & HUD
+├── manifest.json               # Installable PWA metadata and app icons
+├── service-worker.js           # Offline app-shell caching
 │
 ├── src/
 │   ├── css/
@@ -102,7 +109,7 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 │   │   └── actions.js          # Core game loop, physics tick, milestone & background logic
 │   │
 │   └── assets/
-│       ├── img/                # Game image assets
+│       ├── img/                # Game image assets and PWA icons
 │       └── sounds/
 │           ├── game-start.mp3          # Sound played when starting a game
 │           ├── game-over.mp3           # Sound played on game over
@@ -163,6 +170,10 @@ npx serve .
 Then visit `http://localhost:8000` in your browser. 🌐
 
 > **Note:** Running via a local server (rather than opening the file directly) is recommended to ensure audio assets load correctly due to browser security policies.
+
+### Installing Moo Breaker
+
+Serve the game over HTTPS or localhost, then choose **Install app** from your browser's install prompt or menu. Opening `index.html` directly as a file does not support PWA installation.
 
 ---
 
