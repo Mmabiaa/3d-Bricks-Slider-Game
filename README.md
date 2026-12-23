@@ -58,10 +58,9 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 - **Sound Toggle Button (🔊/🔇):** Mounted in the HUD. Preference is saved to `localStorage` and persisted across sessions.
 
 ### 🌄 Illustrated Dynamic Backgrounds
-- The game cycles through four bundled environment illustrations: a **fruit orchard**, a **beach**, a **dojo**, and a **tropical island**.
+- The game cycles through three Moo-themed backgrounds: `bg1.png`, `bg3.png`, and `bg4.png`.
 - The background smoothly fades to the next scene whenever you complete a level, cycling through the images as you progress.
-- Every new game starts in the orchard. A subtle dark overlay and vignette keep fruit and interface text visible against the artwork.
-- Mobile screens load a smaller, compressed version of the tropical-island background; the original PNG is preserved.
+- Every new game starts with `bg1.png`. A subtle dark overlay and vignette keep targets and interface text visible.
 
 ### 📱 Installable PWA
 - Install Moo Breaker from a supported browser on HTTPS or localhost.
@@ -103,7 +102,7 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 │   │   ├── createBurst.js      # Burst/fragment explosion effect on fruit slice
 │   │   ├── sparks.js           # 2D coloured spark/juice particle system
 │   │   ├── fx.js               # 2D juice effects: score popups, splats, combo tracking
-│   │   ├── hud.js              # HUD rendering: score, fruit left, slow-mo bar, milestone notifications
+│   │   ├── hud.js              # HUD rendering: score, Moo count, slow-mo bar, milestone notifications
 │   │   ├── menus.js            # Menu rendering and button click handlers
 │   │   ├── audioManager.js     # Web Audio API sound manager: preloading, playback, mute toggle
 │   │   └── actions.js          # Core game loop, physics tick, milestone & background logic

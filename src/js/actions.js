@@ -18,14 +18,10 @@ function setActiveMenu(menu) {
 // HUD ACTIONS //
 /////////////////
 
-const isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
 const backgrounds = [
-	'src/assets/img/backgrounds/orchard.jpg',
-	'src/assets/img/backgrounds/beach.jpg',
-	'src/assets/img/backgrounds/dojo.jpg',
-	isMobileViewport
-		? 'src/assets/img/backgrounds/bg1-mobile.jpg'
-		: 'src/assets/img/backgrounds/bg1.jpg'
+	'src/assets/img/backgrounds/bg1.png',
+	'src/assets/img/backgrounds/bg3.png',
+	'src/assets/img/backgrounds/bg4.png'
 ].map(src => {
 	const image = new Image();
 	image.src = src;

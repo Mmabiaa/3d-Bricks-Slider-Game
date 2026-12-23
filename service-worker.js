@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moo-breaker-v1';
+const CACHE_NAME = 'moo-breaker-v2';
 const APP_ASSETS = [
 	'./',
 	'./index.html',
@@ -22,11 +22,9 @@ const APP_ASSETS = [
 	'./src/assets/img/logo.png',
 	'./src/assets/img/icons/icon-192.png',
 	'./src/assets/img/icons/icon-512.png',
-	'./src/assets/img/backgrounds/orchard.jpg',
-	'./src/assets/img/backgrounds/beach.jpg',
-	'./src/assets/img/backgrounds/dojo.jpg',
-	'./src/assets/img/backgrounds/bg1.jpg',
-	'./src/assets/img/backgrounds/bg1-mobile.jpg',
+	'./src/assets/img/backgrounds/bg1.png',
+	'./src/assets/img/backgrounds/bg3.png',
+	'./src/assets/img/backgrounds/bg4.png',
 	'./src/assets/sounds/dynamic-background.mp3',
 	'./src/assets/sounds/game-over.mp3',
 	'./src/assets/sounds/game-start.mp3',

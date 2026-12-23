@@ -16,10 +16,10 @@ All notable changes to the Moo Breaker game will be documented in this file.
   - **Juice splats** — a translucent juice splat is stamped onto the backdrop on each successful slice.
   - **Richer background** — a layered vertical gradient plus a radial vignette is composited over the environment artwork for depth.
   - **Tapered blade trail** — the swipe trail now renders a soft coloured glow behind a bright, tapered white core that narrows toward the tail, evoking a ninja blade.
-  - **Illustrated worlds** — replaced flat level colours with a smoothly transitioning cycle of orchard, beach, dojo, and tropical-island backgrounds.
-  - **Mobile background optimization** — added a compressed 900×1800 island image for narrow screens, reducing its download from about 5.9 MB to about 520 KB while preserving the original PNG and a full-resolution desktop JPEG.
+  - **Moo-themed worlds** — replaced flat level colours with a smoothly transitioning cycle of the supplied `bg1.png`, `bg3.png`, and `bg4.png` cow illustrations.
   - **Installable PWA** — added app metadata and icons, service-worker registration, and offline caching for the game shell and assets.
   - **Moo Breaker branding** — updated the app title and main menu to feature the supplied bull logo and matching red accent.
+  - **Simplified game guide** — reduced the How to Play screen to three essential tips.
 
 - **Cube-Based Level Progression System** (from `feature/CUBE-BASED-LEVEL.MD`):
   - Replaced the score-based progression system with a target-based progression system.
@@ -39,8 +39,8 @@ All notable changes to the Moo Breaker game will be documented in this file.
 - **Targets are now 3D fruit** — regular targets spawn as glossy fruit meshes (varied size, colour and squash) instead of flat‑colour cubes/bricks. Tough targets remain fruit and are now telegraphed by a juice‑coloured rim rather than a distinct colour.
 - **Object pools re-keyed for scalability** — target and fragment pools are now string‑keyed (`targetPool`/`fragPool` are `Map`s with lazily created buckets) so new fruit colours/models need no manual pool wiring.
 - **Per‑particle colour** — spark particles carry their own colour, and the 2D draw pass batches them into one path per colour to keep the effect cheap.
-- **HUD wording** — the progress indicator label changed from "CUBES LEFT" to "FRUIT LEFT" to match the new targets.
-- **How It Works copy** — the in‑game guide now refers to slicing fruit, introduces the combo bonus, and updates the hazard/progression wording accordingly.
+- **HUD wording** — the progress indicator now reads "MOO LEFT" to match the new branding.
+- **How to Play copy** — the in-game guide now gives three concise, Moo-themed tips.
 - **Ranked Mode Missed Brick**: Missing a brick in Ranked mode no longer causes an instant Game Over — it now costs one life via the 3-lives system.
 - **Bomb Mechanic**: Bomb swipes no longer cause instant Game Over. Swiping a bomb now deducts one life from the player's ❤️ counter. Game Over only triggers when all lives are lost.
 
