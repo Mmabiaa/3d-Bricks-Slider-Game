@@ -19,22 +19,18 @@ function setActiveMenu(menu) {
 /////////////////
 
 const backgrounds = [
-	'#65c8a8', // default
-	'#1a365d', // Blue Night
-	'#170b3b', // Cosmic Space Purple
-	'#8a2c22', // Sunset Red/Orange
-	'#0f381e', // Digital Green
-	'#4a154b', // Deep Violet
-	'#e67e22', // Vibrant Orange
-	'#2c3e50', // Midnight Blue
-	'#8e44ad', // Bright Purple
-	'#c0392b', // Deep Crimson
-	'#0c2461', // Dark Sapphire
-	'#3c6382', // Ocean Night
-	'#b71540', // Rich Maroon
-	'#079992', // Deep Teal
-	'#2f3640'  // Charcoal
-];
+	'src/assets/img/backgrounds/orchard.jpg',
+	'src/assets/img/backgrounds/beach.jpg',
+	'src/assets/img/backgrounds/dojo.jpg'
+].map(src => {
+	const image = new Image();
+	image.src = src;
+	return image;
+});
+let currentBackgroundIndex = 0;
+let previousBackgroundIndex = 0;
+let backgroundTransitionStart = null;
+const backgroundTransitionDuration = 1200;
 
 function checkLevelProgression() {
 	const cycleIndex = state.game.lastMilestone % 5;
@@ -44,8 +40,9 @@ function checkLevelProgression() {
 		state.game.cubesSmashedThisLevel = 0;
 		state.game.lastMilestone++;
 
-		let bgIndex = Math.floor(Math.random() * backgrounds.length);
-		document.body.style.backgroundColor = backgrounds[bgIndex];
+		previousBackgroundIndex = currentBackgroundIndex;
+		currentBackgroundIndex = (currentBackgroundIndex + 1) % backgrounds.length;
+		backgroundTransitionStart = performance.now();
 
 		if (typeof playSound !== 'undefined') playSound('bgChange');
 		if (typeof renderLevelHud === 'function') renderLevelHud();
@@ -101,7 +98,9 @@ function resetGame() {
 
 	state.game.lastMilestone = 0;
 	state.game.lives = 3;
-	document.body.style.backgroundColor = backgrounds[0];
+	currentBackgroundIndex = 0;
+	previousBackgroundIndex = 0;
+	backgroundTransitionStart = null;
 	if (typeof renderLivesHud === 'function') renderLivesHud();
 }
 
@@ -531,7 +530,33 @@ function draw(ctx, width, height, viewScale) {
 	const halfW = width / 2;
 	const halfH = height / 2;
 
-	// Background: layered gradient + vignette over the level colour for depth.
+	const drawBackgroundImage = image => {
+		if (!image.complete || !image.naturalWidth) return;
+		const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+		const imageWidth = image.naturalWidth * scale;
+		const imageHeight = image.naturalHeight * scale;
+		ctx.drawImage(image, -imageWidth / 2, -imageHeight / 2, imageWidth, imageHeight);
+	};
+
+	if (backgroundTransitionStart === null) {
+		drawBackgroundImage(backgrounds[currentBackgroundIndex]);
+	} else {
+		const progress = Math.min(
+			(performance.now() - backgroundTransitionStart) / backgroundTransitionDuration,
+			1
+		);
+		drawBackgroundImage(backgrounds[previousBackgroundIndex]);
+		ctx.save();
+		ctx.globalAlpha = progress;
+		drawBackgroundImage(backgrounds[currentBackgroundIndex]);
+		ctx.restore();
+		if (progress === 1) backgroundTransitionStart = null;
+	}
+
+	ctx.fillStyle = 'rgba(0,0,0,0.20)';
+	ctx.fillRect(-halfW, -halfH, width, height);
+
+	// Layered lighting keeps the environment atmospheric and foreground objects clear.
 	const bgGrad = ctx.createLinearGradient(0, -halfH, 0, halfH);
 	bgGrad.addColorStop(0, 'rgba(255,255,255,0.10)');
 	bgGrad.addColorStop(0.55, 'rgba(255,255,255,0)');

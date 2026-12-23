@@ -57,29 +57,10 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 - **Dynamic Background Sound:** Plays on every completed level when the background changes.
 - **Sound Toggle Button (🔊/🔇):** Mounted in the HUD. Preference is saved to `localStorage` and persisted across sessions.
 
-### 🌃 Endless Random Dynamic Backgrounds
-- The game background evolves **every time you complete a level** (by successfully smashing a required sequence of 10, 15, 20, 25, or 30 cubes) randomly picking from a curated palette of **15 environments**:
-
-  | # | Colour Name         | Hex       |
-  |---|---------------------|-----------|
-  | 1 | Teal (Default)      | `#65c8a8` |
-  | 2 | Blue Night          | `#1a365d` |
-  | 3 | Cosmic Space Purple | `#170b3b` |
-  | 4 | Sunset Red/Orange   | `#8a2c22` |
-  | 5 | Digital Green       | `#0f381e` |
-  | 6 | Deep Violet         | `#4a154b` |
-  | 7 | Vibrant Orange      | `#e67e22` |
-  | 8 | Midnight Blue       | `#2c3e50` |
-  | 9 | Bright Purple       | `#8e44ad` |
-  |10 | Deep Crimson        | `#c0392b` |
-  |11 | Dark Sapphire       | `#0c2461` |
-  |12 | Ocean Night         | `#3c6382` |
-  |13 | Rich Maroon         | `#b71540` |
-  |14 | Deep Teal           | `#079992` |
-  |15 | Charcoal            | `#2f3640` |
-
-- The game will always begin in the **Teal (Default)** environment, and all subsequent levels will shift into a dynamically randomized color from the list above.
-- Each transition displays a smooth "New World Unlocked!" milestone notification.
+### 🌄 Illustrated Dynamic Backgrounds
+- The game uses three bundled environment illustrations: a **fruit orchard**, a **beach**, and a **dojo**.
+- The background smoothly fades to the next scene whenever you complete a level, cycling through the images as you progress.
+- Every new game starts in the orchard. A subtle dark overlay and vignette keep fruit and interface text visible against the artwork.
 
 ### 📖 How It Works Guide
 - An in-game instruction menu accessible from the Main Menu explains the game objective, controls, bomb warnings, and background progression system.

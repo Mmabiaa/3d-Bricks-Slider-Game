@@ -8,7 +8,6 @@ body {
 	font-weight: bold;
 	letter-spacing: 0.06em;
 	color: rgba(255, 255, 255, 0.76);
-	transition: background-color 2s ease-in-out;
 }
 
 #c {
