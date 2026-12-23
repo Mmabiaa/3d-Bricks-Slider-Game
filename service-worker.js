@@ -25,7 +25,7 @@ const APP_ASSETS = [
 	'./src/assets/img/backgrounds/bg1.png',
 	'./src/assets/img/backgrounds/bg3.png',
 	'./src/assets/img/backgrounds/bg4.png',
-	'./src/assets/img/backgrounds/bg5.png',
+	'./src/assets/img/backgrounds/bg2.png',
 	'./src/assets/img/backgrounds/bg6.png',
 	'./src/assets/sounds/dynamic-background.mp3',
 	'./src/assets/sounds/game-over.mp3',
