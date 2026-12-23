@@ -18,8 +18,9 @@ All notable changes to the Moo Breaker game will be documented in this file.
   - **Tapered blade trail** — the swipe trail now renders a soft coloured glow behind a bright, tapered white core that narrows toward the tail, evoking a ninja blade.
   - **Moo-themed worlds** — replaced flat level colours with a smoothly transitioning cycle of the supplied `bg1.png`, `bg3.png`, `bg4.png`, `bg5.png`, and `bg6.png` cow illustrations.
   - **Installable PWA** — added app metadata and icons, service-worker registration, and offline caching for the game shell and assets.
-  - **Moo Breaker branding** — updated the app title and main menu with the supplied bull logo, raised crimson Play button, and cow-spot secondary buttons.
+  - **Moo Breaker branding** — updated all menus and gameplay controls with the supplied bull logo, crimson actions, cow-spot buttons, and cow-face lives.
   - **Simplified game guide** — reduced the How to Play screen to three essential tips.
+  - **Responsive mobile controls** — reduced HUD, button, logo, and score sizes on narrow and short screens.
 
 - **Cube-Based Level Progression System** (from `feature/CUBE-BASED-LEVEL.MD`):
   - Replaced the score-based progression system with a target-based progression system.

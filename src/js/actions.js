@@ -19,7 +19,7 @@ function setActiveMenu(menu) {
 /////////////////
 
 const backgrounds = [
-	'src/assets/img/backgrounds/bg5.png',
+	'src/assets/img/backgrounds/bg2.png',,
 	'src/assets/img/backgrounds/bg1.png',
 	'src/assets/img/backgrounds/bg4.png',
 	'src/assets/img/backgrounds/bg3.png',

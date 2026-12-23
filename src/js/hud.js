@@ -25,7 +25,7 @@ const livesNode = $('.lives-lbl');
 
 function renderLivesHud() {
 	const lives = state.game.lives;
-	livesNode.innerText = '❤️'.repeat(Math.max(0, lives));
+	livesNode.innerText = '🐮'.repeat(Math.max(0, lives));
 }
 
 function renderLevelHud() {

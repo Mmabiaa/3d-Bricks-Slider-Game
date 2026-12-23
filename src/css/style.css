@@ -25,6 +25,13 @@ body {
 .hud__score {
 	top: 0.65em;
 	left: 0.65em;
+	padding: 0.35em 0.45em 0.45em;
+	background: linear-gradient(135deg, rgba(45, 9, 16, 0.94), rgba(16, 12, 13, 0.86));
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-left: 4px solid #e51b3b;
+	border-radius: 14px;
+	box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
 	pointer-events: none;
 	user-select: none;
 }
@@ -52,6 +59,7 @@ body {
 	letter-spacing: 0.05em;
 	transition: transform 0.15s ease, opacity 0.15s ease;
 	display: block;
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
 }
 
 @keyframes lives-hit-flash {
@@ -84,20 +92,43 @@ body {
 	position: fixed;
 	top: 0;
 	right: 0;
-	padding: 0.8em 0.65em;
+	z-index: 1001;
+	padding: 0.55em;
+	border: 1px solid rgba(255, 255, 255, 0.62);
+	border-radius: 12px;
+	background: linear-gradient(135deg, #d51230, #850014);
+	box-shadow: 0 4px 0 #57000f, 0 7px 16px rgba(0, 0, 0, 0.4);
+	cursor: pointer;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.pause-btn:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 #57000f, 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 .sound-btn {
 	position: fixed;
 	top: 0;
 	right: 2.5em;
-	/* placed left of pause btn */
-	padding: 0.8em 0.65em;
+	padding: 0.42em;
+	border: 1px solid rgba(255, 255, 255, 0.5);
+	border-radius: 12px;
+	background:
+		radial-gradient(ellipse 7px 5px at 15% 20%, rgba(255, 255, 255, 0.88) 0 70%, transparent 74%),
+		linear-gradient(135deg, #2a1b1e, #100c0d);
+	box-shadow: 0 4px 0 #57000f, 0 7px 16px rgba(0, 0, 0, 0.4);
 	cursor: pointer;
 	z-index: 1001;
 	pointer-events: auto;
 	font-size: calc(14px + 2vw + 1vh);
 	user-select: none;
+	transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.sound-btn:active {
+	transform: translateY(2px);
+	box-shadow: 0 2px 0 #57000f, 0 4px 10px rgba(0, 0, 0, 0.35);
 }
 
 
@@ -115,7 +146,7 @@ body {
 	width: 34%;
 	height: 100%;
 	position: absolute;
-	background-color: #fff;
+	background-color: #fff7e8;
 }
 
 .pause-btn>div::after {
@@ -284,13 +315,42 @@ body {
 }
 
 .menu:not(.menu--main) button {
-	background: rgba(45, 9, 16, 0.78);
-	border: 1px solid rgba(255, 255, 255, 0.35);
-	border-radius: 8px;
+	padding: 13px 20px;
+	background:
+		radial-gradient(ellipse 8px 5px at 8% 24%, rgba(255, 255, 255, 0.9) 0 70%, transparent 74%),
+		radial-gradient(ellipse 6px 4px at 92% 76%, rgba(255, 255, 255, 0.78) 0 70%, transparent 74%),
+		linear-gradient(135deg, #2a1b1e, #100c0d);
+	border: 2px solid rgba(255, 255, 255, 0.58);
+	border-radius: 14px;
+	box-shadow: 0 5px 0 #57000f, 0 10px 22px rgba(0, 0, 0, 0.35);
+	opacity: 1;
+	transition: transform 0.15s, box-shadow 0.15s, opacity 0.3s;
 }
 
 .menu:not(.menu--main) button::before {
 	border-radius: inherit;
+}
+
+.menu--pause .resume-btn,
+.menu--score .play-again-btn,
+.menu--how-it-works .hiw-start-btn {
+	background: linear-gradient(135deg, #e51b3b, #a9001b);
+	border-color: rgba(255, 255, 255, 0.78);
+}
+
+.menu:not(.menu--main) button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 7px 0 #57000f, 0 14px 24px rgba(0, 0, 0, 0.4);
+}
+
+.menu:not(.menu--main) button:active {
+	transform: translateY(3px);
+	box-shadow: 0 2px 0 #57000f, 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.menu:not(.menu--main) button:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 4px;
 }
 
 .menu:not(.menu--main) h1 {
@@ -471,19 +531,49 @@ a {
 /* Phones (portrait) — up to 480px */
 @media (max-width: 480px) {
 	h1 {
-		font-size: 2.4rem;
+		font-size: 2rem;
 		margin: 0 0.4em 0.6em;
 	}
 
-	button {
-		font-size: 1.1rem;
-		width: 170px;
-		padding: 10px 14px;
+	.menu--main h1,
+	.menu:not(.menu--main) h1 {
+		font-size: 2rem;
+		margin-bottom: 0.4em;
+	}
+
+	.menu-logo {
+		width: 92px;
+		margin-bottom: 0.5rem;
+	}
+
+	.menu-logo--compact {
+		width: 58px;
+		margin-bottom: 0.35rem;
+	}
+
+	.menu--main button,
+	.menu:not(.menu--main) button {
+		font-size: 1rem;
+		width: 160px;
+		padding: 9px 12px;
+	}
+
+	.hud__score,
+	.pause-btn {
+		font-size: clamp(17px, 5vw, 22px);
+	}
+
+	.hud__score {
+		padding: 0.25em 0.35em 0.35em;
+	}
+
+	.lives-lbl {
+		font-size: 0.78em;
 	}
 
 	.sound-btn {
 		right: 2em;
-		font-size: calc(12px + 2vw + 1vh);
+		font-size: 22px;
 	}
 
 	.hiw-content {
@@ -491,12 +581,71 @@ a {
 	}
 
 	.milestone-notify {
-		font-size: 1.2rem;
-		padding: 10px 18px;
+		font-size: 1rem;
+		padding: 8px 12px;
 	}
 
-	.final-score-lbl {
-		font-size: 3.5rem;
+	.menu--score .final-score-lbl {
+		font-size: 3rem;
+	}
+
+	.menu--score .high-score-lbl {
+		margin-bottom: 1.2em;
+	}
+}
+
+@media (max-width: 768px) and (max-height: 640px) {
+	.menu-logo {
+		width: 68px;
+		margin-bottom: 0.35rem;
+	}
+
+	.menu-logo--compact {
+		width: 46px;
+		margin-bottom: 0.25rem;
+	}
+
+	.menu--main h1,
+	.menu:not(.menu--main) h1 {
+		font-size: 1.7rem;
+		margin-bottom: 0.3em;
+	}
+
+	.menu--main button,
+	.menu:not(.menu--main) button {
+		font-size: 0.9rem;
+		width: 150px;
+		padding: 7px 10px;
+	}
+
+	.menu-tagline {
+		margin: -0.35em 0 0.5em;
+		font-size: 0.75rem;
+	}
+
+	.hiw-content {
+		padding: 8px 10px;
+	}
+
+	.hiw-content p + p {
+		margin-top: 6px;
+	}
+
+	.hiw-start-btn {
+		margin-top: 8px;
+	}
+
+	.menu--score .final-score-lbl {
+		font-size: 2.5rem;
+	}
+
+	.menu--score .high-score-lbl {
+		margin-bottom: 0.6em;
+	}
+
+	.credits {
+		bottom: 8px;
+		font-size: 0.8rem;
 	}
 }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moo-breaker-v5';
+const CACHE_NAME = 'moo-breaker-v7';
 const APP_ASSETS = [
 	'./',
 	'./index.html',
