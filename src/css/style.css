@@ -257,8 +257,8 @@ body {
 
 .menu--main button:not(.play-normal-btn) {
 	background:
-		radial-gradient(ellipse 9px 6px at 14% 35%, rgba(255, 255, 255, 0.9) 0 70%, transparent 74%),
-		radial-gradient(ellipse 7px 5px at 86% 68%, rgba(255, 255, 255, 0.78) 0 70%, transparent 74%),
+		radial-gradient(ellipse 8px 5px at 8% 24%, rgba(255, 255, 255, 0.9) 0 70%, transparent 74%),
+		radial-gradient(ellipse 6px 4px at 92% 76%, rgba(255, 255, 255, 0.78) 0 70%, transparent 74%),
 		linear-gradient(135deg, #2a1b1e, #100c0d);
 	border-color: rgba(255, 255, 255, 0.58);
 }

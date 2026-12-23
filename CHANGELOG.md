@@ -16,9 +16,9 @@ All notable changes to the Moo Breaker game will be documented in this file.
   - **Juice splats** — a translucent juice splat is stamped onto the backdrop on each successful slice.
   - **Richer background** — a layered vertical gradient plus a radial vignette is composited over the environment artwork for depth.
   - **Tapered blade trail** — the swipe trail now renders a soft coloured glow behind a bright, tapered white core that narrows toward the tail, evoking a ninja blade.
-  - **Moo-themed worlds** — replaced flat level colours with a smoothly transitioning cycle of the supplied `bg1.png`, `bg3.png`, and `bg4.png` cow illustrations.
+  - **Moo-themed worlds** — replaced flat level colours with a smoothly transitioning cycle of the supplied `bg1.png`, `bg3.png`, `bg4.png`, `bg5.png`, and `bg6.png` cow illustrations.
   - **Installable PWA** — added app metadata and icons, service-worker registration, and offline caching for the game shell and assets.
-  - **Moo Breaker branding** — updated the app title and main menu to feature the supplied bull logo and matching red accent.
+  - **Moo Breaker branding** — updated the app title and main menu with the supplied bull logo, raised crimson Play button, and cow-spot secondary buttons.
   - **Simplified game guide** — reduced the How to Play screen to three essential tips.
 
 - **Cube-Based Level Progression System** (from `feature/CUBE-BASED-LEVEL.MD`):

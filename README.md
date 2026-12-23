@@ -58,9 +58,9 @@ Built entirely with **vanilla HTML5, CSS3, and JavaScript** — no frameworks, n
 - **Sound Toggle Button (🔊/🔇):** Mounted in the HUD. Preference is saved to `localStorage` and persisted across sessions.
 
 ### 🌄 Illustrated Dynamic Backgrounds
-- The game cycles through three Moo-themed backgrounds: `bg1.png`, `bg3.png`, and `bg4.png`.
+- The game cycles through five Moo-themed backgrounds: `bg5.png`, `bg1.png`, `bg4.png`, `bg3.png`, and `bg6.png`.
 - The background smoothly fades to the next scene whenever you complete a level, cycling through the images as you progress.
-- Every new game starts with `bg1.png`. A subtle dark overlay and vignette keep targets and interface text visible.
+- Every new game starts with `bg5.png`. A subtle dark overlay and vignette keep targets and interface text visible.
 
 ### 📱 Installable PWA
 - Install Moo Breaker from a supported browser on HTTPS or localhost.
